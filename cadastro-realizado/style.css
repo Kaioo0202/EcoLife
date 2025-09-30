@@ -1,0 +1,109 @@
+
+:root {
+    --primary-bg: #499a98; 
+    --secondary-bg: #EAF0F1; 
+    --button-color: #1e706f; 
+    --text-color: #333;
+    --success-color: #4CAF50; /* Verde de sucesso */
+    --font-family: Arial, sans-serif; 
+}
+
+body {
+    background-color: var(--primary-bg);
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Contêiner principal para simular o layout de duas colunas */
+.container {
+    display: flex;
+    width: 80%; /* Ajuste a largura conforme necessário */
+    max-width: 900px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra mais visível */
+    border-radius: 8px; 
+    overflow: hidden; 
+}
+
+/* --- COLUNA DA IMAGEM (ESQUERDA) --- */
+.image-column {
+    flex: 1; /* Ocupa 50% da largura */
+    background-color: var(--primary-bg); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px; 
+    /* Garante que o fundo da imagem seja o mesmo verde-azulado */
+}
+
+.illustration {
+    max-width: 100%; 
+    max-height: 100%; 
+    object-fit: contain; 
+}
+
+/* --- COLUNA DE SUCESSO (DIREITA) --- */
+.success-column {
+    flex: 1; /* Ocupa 50% da largura */
+    background-color: white; /* Fundo branco/claro para a caixa */
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* Remove a caixa "success-box" para centralizar o conteúdo diretamente na coluna. */
+}
+
+/* Ajustes para o conteúdo da mensagem */
+.success-icon {
+    font-size: 4em;
+    color: var(--success-color);
+    display: block;
+    margin-bottom: 10px;
+}
+
+h1 {
+    color: var(--button-color);
+    margin-top: 0;
+    font-size: 1.8em;
+}
+
+p {
+    color: var(--text-color);
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.continue-button {
+    display: inline-block;
+    background-color: var(--button-color);
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.continue-button:hover {
+    background-color: #145958; 
+}
+
+/* Media Query para responsividade em telas menores */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column; 
+        width: 90%;
+        max-width: 500px;
+    }
+
+    .image-column {
+        /* Oculta a imagem em dispositivos móveis para priorizar a mensagem */
+        display: none; 
+    }
+}

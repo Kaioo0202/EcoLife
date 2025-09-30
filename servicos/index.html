@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+      <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+      <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+</head>
+<body>
+    <header>
+        <nav class="navgation">
+            <a href="#" class="logo"><span>Eco</span>Life</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="../index.html">Home</a></li>
+                <li class="nav-item"><a href="../Sobre/index.html">Sobre</a></li>
+                <li class="nav-item"><a href="../Cadastro/index.html">Cadastro</a></li>
+                <li class="nav-item"><a href="#">Serviços</a></li>
+            </ul>
+
+            <!-- Botão hamburguer -->
+            <div class="menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+    <main>
+      <!-- mt-5 classe do Bootstrap, que adiciona margem superior, e você pode aplicar a várias seções ou elementos diferentes.-->
+      <section id="mapa-sustentavel" class="mt-5"> 
+        <div class="container">
+            <h2 class="text-center mb-4">Mapa Sustentável</h2>
+            <!-- Botões de filtro -->
+        <div class="text-center botoes-mapa">
+            <button class="btn btn-success" onclick="filtrar('horta')">Hortas</button>
+            <button class="btn btn-success" onclick="filtrar('reciclagem')">Reciclagem</button>
+            <button class="btn btn-success" onclick="filtrar('projeto')">Projetos Sustentáveis</button>
+        </div>
+            
+            <!-- Aqui fica o mapa -->
+            <div class="mapa">
+                <div id="mapa-container"></div>
+            </div>
+            
+            <p class="mt-3 text-center">
+                Descubra pontos sustentáveis próximos a você, como hortas comunitárias, 
+                estações de reciclagem e projetos ambientais.
+            </p>
+        </div>
+    </section>
+    <div class="text-center mt-3 botoes-casa-trabalho">
+            <button class="btn btn-primary" id="mostrar-casa">Dicas Em Casa</button>
+            <button class="btn btn-primary" id="mostrar-trabalho"> Dicas No Trabalho</button>
+        </div>
+
+
+    
+    
+    <section>
+    <div class="container mt-5">
+  <div class="row justify-content-center">
+    
+    <div class="col-md-4 card-item card-casa">
+      <div class="card">
+        <img src="../img/casa.png" class="card-img-top" alt="Imagem do card">
+        <div class="card-body">
+          <h5 class="card-title"> Energia Consciente</h5>
+          <p class="card-text">Desligue as luzes ao sair de um cômodo e tire os aparelhos eletrônicos da tomada quando não estiverem em uso. Pequenos atos evitam o consumo de "energia fantasma" e reduzem a demanda por eletricidade.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 card-item card-casa">
+      <div class="card">
+        <img src="../img/banho.png" class="card-img-top" alt="Imagem do card">
+        <div class="card-body">
+          <h5 class="card-title">Água é Vida</h5>
+          <p class="card-text">Tome banhos mais curtos e conserte vazamentos imediatamente. Economizar água é crucial, pois o tratamento e bombeamento dela consomem muita energia.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 card-item card-casa">
+      <div class="card">
+        <img src="../img/icone reci.png" class="card-img-top" alt="Imagem do card">
+        <div class="card-body">
+          <h5 class="card-title">Recicle e Reduza</h5>
+          <p class="card-text">Separe corretamente o lixo seco (papel, plástico, vidro, metal) do lixo orgânico. Composte restos de alimentos se possível. Isso diminui a quantidade de lixo em aterros e conserva recursos naturais.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 card-item card-casa">
+      <div class="card">
+        <img src="../img/comer.png" class="card-img-top" alt="Imagem do card">
+        <div class="card-body">
+          <h5 class="card-title">Coma de Forma Sustentável</h5>
+          <p class="card-text">Reduza o consumo de carne vermelha e priorize alimentos de produtores locais. Além disso, evite o desperdício, aproveitando integralmente os alimentos e planejando suas compras.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 card-item card-casa">
+      <div class="card">
+        <img src="../img/natureza.png" class="card-img-top" alt="Imagem do card">
+        <div class="card-body">
+          <h5 class="card-title">Reutilize e Conserte</h5>
+          <p class="card-text">Antes de jogar fora, pense em como um objeto pode ter uma nova vida. Repare roupas, eletrônicos ou móveis. Ações como essa diminuem a necessidade de produzir novos itens, economizando energia e matéria-prima.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 card-item card-casa">
+      <div class="card">
+        <img src="../img/plantar.png" class="card-img-top" alt="Imagem do card">
+        <div class="card-body">
+          <h5 class="card-title">Seja um Jardim Urbano</h5>
+          <p class="card-text">Se tiver um espaço, cultive temperos, ervas ou pequenas hortaliças. Além de ter alimentos frescos, você ajuda a purificar o ar e a incentivar a biodiversidade em sua própria casa.</p>
+        </div>
+      </div>
+    </div>
+
+    <!--CARDS NO TRABALHO-->
+    <div class="col-md-4 card-item card-trabalho">
+      <div class="card">
+        <img src="../img/trabalho.png" class="card-img-top" alt="Imagem do card">
+        <div class="card-body">
+          <h5 class="card-title">Troque o Descartável pelo Reutilizável</h5>
+          <p class="card-text">Em vez de usar copos plásticos ou pratos de isopor, leve sua própria caneca, copo ou garrafa. Este pequeno gesto reduz a quantidade de lixo gerada no escritório, um passo importante para diminuir a pegada ambiental da empresa.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 card-item card-trabalho">
+      <div class="card">
+        <img src="../img/transporte.png" class="card-img-top" alt="Imagem do card">
+        <div class="card-body">
+          <h5 class="card-title">Prefira Meios de Transporte Verdes</h5>
+          <p class="card-text">Sempre que possível, opte por ir ao trabalho de bicicleta, a pé ou de transporte público. Se morar perto de um colega, a carona solidária também é uma excelente opção para diminuir o número de carros nas ruas e as emissões de gases poluentes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 card-item card-trabalho">
+      <div class="card">
+        <img src="../img/telefone.png" class="card-img-top" alt="Imagem do card">
+        <div class="card-body">
+          <h5 class="card-title">Desligue os Aparelhos Eletrônicos</h5>
+          <p class="card-text">Ao sair para o almoço ou no final do dia, desligue seu computador, monitor e as luzes da sua área. O consumo "fantasma" de energia, quando os aparelhos ficam em modo de espera, é um dos maiores desperdícios em qualquer ambiente de trabalho.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 card-item card-trabalho">
+      <div class="card">
+        <img src="../img/imprimir.png" class="card-img-top" alt="Imagem do card">
+        <div class="card-body">
+          <h5 class="card-title">Digitalize e Economize Papel</h5>
+          <p class="card-text">Antes de imprimir um documento, pense se realmente é necessário ter uma cópia física. A preferência por e-mails e arquivos na nuvem ajuda a economizar papel, tinta e a energia usada pelas impressoras. Se precisar imprimir, use os dois lados da folha.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 card-item card-trabalho">
+      <div class="card">
+        <img src="../img/lixo.png" class="card-img-top" alt="Imagem do card">
+        <div class="card-body">
+          <h5 class="card-title">Faça a Separação do Lixo</h5>
+          <p class="card-text">Utilize as lixeiras de coleta seletiva disponíveis no seu trabalho. Separar corretamente o lixo seco (plástico, papel, vidro, metal) do lixo orgânico é essencial para garantir que os materiais possam ser reciclados e reaproveitados, em vez de irem para aterros.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 card-item card-trabalho">
+      <div class="card">
+        <img src="../img/comida.png" class="card-img-top" alt="Imagem do card">
+        <div class="card-body">
+          <h5 class="card-title">Tenha um Almoço Consciente</h5>
+          <p class="card-text">Leve sua própria refeição de casa em um recipiente reutilizável. Isso evita o uso de embalagens descartáveis e, ao mesmo tempo, permite que você priorize alimentos mais saudáveis e de origem local, contribuindo para a redução da emissão de carbono associada ao transporte de alimentos.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+    </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+     <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+      <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    <script src="../servicos/script.js"></script>
+</body>
+</html>

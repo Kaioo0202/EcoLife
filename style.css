@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&family=Roboto+Slab:wght@100..900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto Slab", serif;
+    list-style: none;
+    text-decoration: none;
+}
+
+/* ----- Estilos para o Corpo da Página (body) ----- */
+body{
+    color: #147373;
+    background: linear-gradient(135deg, #8CA62E 0%, #82B8D9 100%);
+}
+
+/* ----- Estilos para a Barra de Navegação ----- */
+.navgation{
+    display: flex; /* Usa Flexbox para alinhamento dos itens */
+    align-items: center; /* Centraliza os itens verticalmente */
+    justify-content: space-between; /* Distribui o espaço entre os itens */
+    padding: 18px 40px;
+    box-shadow: 0 0.1rem 0.5rem rgba(0,0,0,0.2);
+    width: 100%;
+    background: #376B8C;
+    transition: all 0.5s; /* Adiciona uma transição suave para todas as propriedades */
+    position: fixed;
+}
+.navgation .logo{
+    color: #8CA62E;
+    font-size: 1.7rem;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5)
+}
+.logo span{
+    color: #FFFFFF;
+}
+.navgation ul{
+    display: flex;
+    align-items: center;
+    gap: 5rem; /* Espaçamento entre os itens da lista (links) */
+}
+.navgation ul li a{
+    color:#ffffff;
+    font-size: 17px;
+    font-weight: 500;
+    transition: all 0.5s;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5)
+}
+/* Muda a cor ao passar o mouse */
+.navgation ul li a:hover{ 
+    color: #82B8D9;
+}
+
+/* ----- Menu Hambúrguer (para telas menores) ----- */
+.menu{
+    cursor: pointer; /* Muda o cursor do mouse para indicar que é clicável */
+    display: none; /* Esconde o menu por padrão, ele só aparece em telas pequenas */
+}
+.menu .bar{
+    display: block;
+    width: 28px;
+    height: 3px;
+    border-radius: 3px;
+    background: #ffffff;
+    margin: 5px auto;
+    transition: all 0.3s;
+}
+.home{
+    width: 100%;
+    height: 100vh; /* Ocupa 100% da altura da viewport */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 10%;
+    background-image: url('./img/headcapaP.jpg');
+  background-size: cover; /* Ajusta a imagem para cobrir toda a área */
+  background-position: center; /* Centraliza a imagem */
+  background-blend-mode: overlay; /* Mistura a imagem com o degradê*/
+}
+
+.home-text{ /* Largura máxima para a caixa de texto */
+    max-width: 37rem;
+}
+.home-text .text-h4{
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin-bottom: 1rem;
+     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5)
+}
+.home-text .text-h1{
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    line-height: 4rem;
+    color: #FFFFFF;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5)
+}
+.home-text p{
+    margin-bottom: 4rem;
+    color: #FFFFFF;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5)
+}
+/* ----- Estilos para o Botão "Saiba Mais" ----- */
+.btn{
+    padding: 15px 45px; /* Espaçamento interno */
+    background: #376B8C;
+    color: rgb(255, 255, 255);
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.5s; /* Transição para o hover */
+}
+.btn:hover{ /* Muda a cor de fundo ao passar o mouse */
+    background: #411be9; 
+}
+/* ----- Media Queries (Responsividade) ----- */
+/* Estilos aplicados quando a largura da tela for menor que 785px */
+@media (max-width:785px) {
+    .navgation {
+        padding: 18px 20px;
+    }
+    .menu{
+        display: block; /* Mostra o menu hambúrguer */
+    }
+    .menu.ativo .bar:nth-child(1){
+        transform: translateY(8px) rotate(45deg);
+    }
+    .menu.ativo .bar:nth-child(2){
+        opacity: 0;
+    }
+    .menu.ativo .bar:nth-child(3){
+        transform: translateY(-8px) rotate(-45deg);
+    }
+    .nav-menu{
+        position:fixed;
+        right: -100%; /* Esconde o menu para a direita */
+        top: 70px;
+        width: 100%;
+        height: 100%;
+        flex-direction: column;
+        background: #376B8C;
+        gap: -10px;
+        transition: 0.3s;
+        opacity: 95%;
+    }
+    .nav-menu.ativo{
+        right: 0; /* Exibe o menu deslizando da direita */
+    }
+    .nav-item{
+        margin: 16px 0;
+    }
+    /*Main*/
+    .home{
+        padding: 100px 2%;
+        flex-direction: column; /* Altera a direção do layout para coluna */
+        text-align: center;
+        overflow: hidden;
+        gap: 5rem;
+    }
+
+    .home .text-h4{
+        font-size: 15px;
+    }
+    .home .text-h1{
+        font-size: 2.5rem;
+        line-height: 3rem;
+    }
+    .home p{
+        font-size: 15px;
+    }
+}

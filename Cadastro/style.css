@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Serif:wght@100..900&family=Roboto+Slab:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+/* ===== GLOBAL ===== */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+}
+
+/* ===== BODY ===== */
+body{
+    font-family: "Roboto Slab", serif;
+    background: #147373;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+.navgation{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    box-shadow: 0 0.1rem 0.5rem rgba(0,0,0,0.2);
+    width: 100%;
+    background: #376B8C;
+    transition: all 0.5s;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 3000;
+}
+.navgation .logo{
+    color: #8CA62E;
+    font-size: 1.7rem;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5)
+}
+.logo span{
+    color: #FFFFFF;
+}
+.navgation ul{
+    display: flex;
+    align-items: center;
+    gap: 5rem;
+}
+.navgation ul li a{
+    color:#ffffff;
+    font-size: 17px;
+    font-weight: 500;
+    transition: all 0.5s;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5)
+}
+.navgation ul li a:hover{ 
+    color: #82B8D9;
+}
+
+/* ----- Menu Hambúrguer ----- */
+.menu{
+    cursor: pointer;
+    display: none;
+}
+.menu .bar{
+    display: block;
+    width: 28px;
+    height: 3px;
+    border-radius: 3px;
+    background: #ffffff;
+    margin: 5px auto;
+    transition: all 0.3s;
+}
+
+/* =====================================================
+   FORMULÁRIO
+===================================================== */
+.form-centralizer {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 20px 20px;
+}
+
+.container {
+    width: 80%;
+    max-height: 90vh;
+    display: flex;
+    box-shadow: 5px 5px 10px rgba(0, 0, .212);
+    background: #fff;
+    flex-wrap: wrap;
+}
+
+.form-image {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #6490ac;
+    padding: 1rem;
+}
+.form-image img {
+    width: 100%;
+    max-width: 31rem;
+}
+
+.form {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 3rem;
+}
+
+.form-header {
+    margin-bottom: 3rem;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+.login-button {
+    display: flex;
+    align-items: center;
+}
+.login-button button {
+    border: none;
+    background-color: #147373;
+    padding: 0.4rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.login-button button:hover {
+    background-color: #2ab1b1;
+}
+.login-button button a {
+    text-decoration: none;
+    font-weight: 500;
+    color: #fff;
+}
+.form-header h1::after {
+    content: '';
+    display: block;
+    width: 5rem;
+    height: 0.3rem;
+    background-color: #147373;
+    margin: 0 auto;
+    position: absolute;
+    border-radius: 10px;
+}
+
+/* ===== INPUTS ===== */
+.input-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 1rem 0;
+    width: 100%;
+    gap: 1rem;
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    width: 48%; /* desktop */
+}
+.input-box input {
+    margin: 0.6rem 0;
+    padding: 0.8rem 1.2rem;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 1px 1px 6px #0000001c;
+    width: 100%;
+}
+.input-box input:hover {
+    background-color: #eeeeee75;
+}
+.input-box input:focus-visible {
+    outline: 1px solid #147373;
+}
+.input-box label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #000000c0;
+}
+.input-box input::placeholder {
+    color: #000000be;
+}
+
+/* ===== BOTÃO CONTINUAR ===== */
+.continue-button {
+    width: 100%;
+}
+.continue-button button {
+    width: 100%;
+    margin-top: 2.5rem;
+    border: none;
+    background-color: #147373;
+    padding: 0.62rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.continue-button button:hover {
+    background-color: #2ab1b1; 
+}
+.continue-button button a {
+    text-decoration: none;
+    font-size: 0.93rem;
+    font-weight: 500;
+    color: #fff;
+}
+
+/* =====================================================
+   RESPONSIVIDADE
+===================================================== */
+@media screen and (max-width:1330px) { 
+    .form-image {
+        display: none;
+    }
+    .container {
+        width: 70%;
+    }
+    .form {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 1064px) { 
+    .container {
+        width: 90%;
+        margin: 20px auto;
+        flex-direction: column;
+    }
+    .input-group {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .input-box {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .input-group {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .input-box {
+        width: 100%;
+    }
+}
+
+/* ===== NAVBAR MOBILE ===== */
+@media (max-width:785px) {
+    .navgation {
+        padding: 18px 20px;
+    }
+    .menu{
+        display: block;
+    }
+    .menu.ativo .bar:nth-child(1){
+        transform: translateY(8px) rotate(45deg);
+    }
+    .menu.ativo .bar:nth-child(2){
+        opacity: 0;
+    }
+    .menu.ativo .bar:nth-child(3){
+        transform: translateY(-8px) rotate(-45deg);
+    }
+    .nav-menu{
+        position:fixed;
+        right: -100%;
+        top: 70px;
+        width: 100%;
+        height: 100%;
+        flex-direction: column;
+        background: #376B8C;
+        transition: 0.3s;
+        opacity: 95%;
+        z-index: 2000;
+    }
+    .nav-menu.ativo{
+        right: 0;
+    }
+    .nav-item{
+        margin: 16px 0;
+    }
+}
